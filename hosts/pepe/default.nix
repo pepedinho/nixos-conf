@@ -19,6 +19,13 @@ in
 	# enable `nix flake` and `nixos-rebuild --flake` on the target machine.
 	nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
+	# home manager for pepe user
+	home-manager = {
+		useGlobalPkgs = true;
+		useUserPackages = true;
+		users.pepe = import ../../home/pepe;
+	};
+
 	# my user
 	users.users.pepe = {
 		isNormalUser = true;

@@ -1,0 +1,51 @@
+{ pkgs, ... }:
+
+{
+	programs.zsh = {
+		enable = true;
+
+		oh-my-zsh = {
+			enable = true;
+			plugins = [ "git" "web-search" ];
+			theme = "";
+		};
+
+		autosuggestion.enable = true;
+		syntaxHighlighting.enable = true;
+
+		shellAliases = {
+			vim = "nvim";
+			vi = "nivm";
+			ls = "eza --no-user --no-time --git -s type";
+			c = "clear";
+			op = "ls | fzf > /tmp/f && < /tmp/f xargs -n nvim ; rm /tmp/f";
+			opk = "fzf > /tmp/f && < /tmp/f xargs -n 1 nvim ; rm /tmp/f";
+		};
+
+		sessionVariables = {
+			EDITOR = "nvim";
+			XCURSOR_SIZE = "24";
+			GDK_SCALE = "1";
+			GDK_DPI_SCALE = "1";
+			GHOSSTY_SCALE = "1";
+		};
+
+		initContent =  ''
+			fastfetch
+		'';
+	};
+
+	# prompt
+	programs.starship = {
+		enable = true;
+		enableZshIntegration = true;
+	};
+
+	programs.zoxide = {
+		enable = true;
+		enableZshIntegration = true;
+		options = ["--cmd cd"];
+	};
+
+	xdg.configFile."starship.toml".source = ./config/starship.toml;
+}
