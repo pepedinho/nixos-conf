@@ -12,6 +12,10 @@
 		./hyprpaper.nix
 		./hypridle.nix
 		./hyprlock.nix
+		./zellij.nix
+		./fastfetch.nix
+		./opencode.nix
+		./neovim.nix
 	];
 
 	home.username = "pepe";
@@ -30,5 +34,11 @@
 		eza
 		fzf
 		fastfetch
+		rust-analyzer
+		lua-language-server
+		wgsl-analyzer
+		zls
+		tree-sitter
+		gcc
 	];
 }
