@@ -18,6 +18,15 @@ in
 
 	# enable `nix flake` and `nixos-rebuild --flake` on the target machine.
 	nix.settings.experimental-features = [ "nix-command" "flakes" ];
+	nix.settings.auto-optimise-store = true;
+
+	# automatic garbage collection to keep disk usage under control
+	nix.gc = {
+		automatic = true;
+		dates = "weekly";
+		options = "--delete-older-than 14d";
+		persistent = true;
+	};
 
 	# home manager for pepe user
 	home-manager = {
