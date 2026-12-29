@@ -4,6 +4,9 @@
 	imports = [
 		./zsh.nix
 		./hyprland.nix
+		./ghostty.nix
+		./btop.nix
+		./mako.nix
 	];
 
 	home.username = "pepe";
