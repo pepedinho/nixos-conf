@@ -3,6 +3,8 @@
 {
 	imports = [
 		./hardware.nix
+		./filesystems.nix
+		./limine.nix
 	];
 
 	networking.hostName = "pepe";
