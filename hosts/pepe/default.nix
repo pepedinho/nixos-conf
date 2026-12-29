@@ -7,6 +7,7 @@ in
 		./hardware.nix
 		./filesystems.nix
 		./limine.nix
+		./desktop.nix
 	];
 
 	networking.hostName = "pepe";
