@@ -15,11 +15,11 @@
 
 		shellAliases = {
 			vim = "nvim";
-			vi = "nivm";
+			vi = "nvim";
 			ls = "eza --no-user --no-time --git -s type";
 			lt = "ls --tree";
 			c = "clear";
-			op = "ls | fzf > /tmp/f && < /tmp/f xargs -n nvim ; rm /tmp/f";
+			op = "ls | fzf > /tmp/f && < /tmp/f xargs -n 1 nvim ; rm /tmp/f";
 			opk = "fzf > /tmp/f && < /tmp/f xargs -n 1 nvim ; rm /tmp/f";
 		};
 
@@ -28,7 +28,7 @@
 			XCURSOR_SIZE = "24";
 			GDK_SCALE = "1";
 			GDK_DPI_SCALE = "1";
-			GHOSSTY_SCALE = "1";
+			GHOSTTY_SCALE = "1";
 		};
 
 		initContent =  ''
