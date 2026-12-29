@@ -1,5 +1,7 @@
 { config, pkgs, ...}:
-
+let 
+	keyboardLayout = "fr";
+in
 {
 	imports = [
 		./hardware.nix
@@ -15,5 +17,37 @@
 
 	# enable `nix flake` and `nixos-rebuild --flake` on the target machine.
 	nix.settings.experimental-features = [ "nix-command" "flakes" ];
+
+	# my user
+	users.users.pepe = {
+		isNormalUser = true;
+		description = "Pepe";
+		extraGroups = ["wheel" "networkmanager"];
+		shell = pkgs.zsh;
+	};
+
+	#network
+	networking.networkmanager.enable = true;
+	
+	# no swap partition: compressed in RAM
+	zramSwap.enable = true;
+
+	# keyboard, language, time
+	console.keyMap = keyboardLayout;
+	services.xserver.xkb.layout = keyboardLayout;
+	i18n.defaultLocale = "en_US.UTF-8";
+	time.timeZone = "Europe/Paris";
+
+	# rtc in local time for windows alignement (dual boot)
+	time.hardwareClockInLocalTime = true;
+	
+	programs.zsh.enable = true;
+	environment.systemPackages = with pkgs; [
+		git
+		curl
+		wget
+		pciutils
+		usbutils
+	];
 }
 
