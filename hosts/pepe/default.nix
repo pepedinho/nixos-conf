@@ -56,6 +56,7 @@ in
 		wget
 		pciutils
 		usbutils
+		sbctl
 	];
 }
 

@@ -10,6 +10,12 @@
 		enable = true;
 		efiSupport = true;
 
+		secureBoot = {
+			enable = true;
+			autoGenerateKeys = true;
+			autoEnrollKeys.enable = true;
+		};
+
 		maxGenerations = 5;
 
 		extraEntries = ''
