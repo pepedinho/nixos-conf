@@ -90,7 +90,6 @@ in
 					sensitivity = 0;
 					touchpad = { natural_scroll = false; };
 				};
-				cursor = { sync = true; };
 			};
 
 			bind =

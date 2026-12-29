@@ -13,7 +13,7 @@
 		useTextGreeter = true;
 		settings.default_session = {
 			user = "greeter";
-			command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --remember-session --sessions ${config.services.displayManager.sessionData.desktops}/share/wayland-sessions --default-session hyprland-uwsm";
+			command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --remember-session --user pepe --sessions ${config.services.displayManager.sessionData.desktops}/share/wayland-sessions";
 		};
 	};
 
