@@ -32,7 +32,7 @@ in
 	inherit palette;
 
 	accent = palette.mauve;
-	font = "JetBrainMono Nerd Font";
+	font = "JetBrainsMono Nerd Font";
 	fontSize = 10;
 	uiFontSize = 12;
 
