@@ -9,6 +9,9 @@
 		./mako.nix
 		./waybar.nix
 		./wofi.nix
+		./hyprpaper.nix
+		./hypridle.nix
+		./hyprlock.nix
 	];
 
 	home.username = "pepe";

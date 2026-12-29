@@ -28,6 +28,7 @@
 	programs.dconf.enable = true;
 	services.gvfs.enable = true;
 	services.udisks2.enable = true;
+	security.pam.services.hyprlock = {};
 
 	fonts.packages = with pkgs; [
 		nerd-fonts.jetbrains-mono
@@ -41,6 +42,7 @@
 		ghostty
 		nautilus
 		brave
+		discord
 		hyprpaper
 		hyprlock
 		hypridle

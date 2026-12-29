@@ -27,9 +27,26 @@ let
 		mantle = "#1e2030";
 		crust = "#181926";
 	};
+
+	hexDigits = {
+		"0" = 0; "1" = 1; "2" = 2; "3" = 3; "4" = 4;
+		"5" = 5; "6" = 6; "7" = 7; "8" = 8; "9" = 9;
+		"a" = 10; "b" = 11; "c" = 12; "d" = 13; "e" = 14; "f" = 15;
+	};
+
+	hexValue = c: hexDigits.${c};
+
+	# "#c6a0f6" -> "rgb(198, 160, 246)"
+	rgb = color:
+		let
+			hex = builtins.substring 1 6 color;
+			byte = i: hexValue (builtins.substring i 1 hex) * 16
+				+ hexValue (builtins.substring (i + 1) 1 hex);
+		in
+		"rgb(${toString (byte 0)}, ${toString (byte 2)}, ${toString (byte 4)})";
 in
 {
-	inherit palette;
+	inherit palette rgb;
 
 	accent = palette.mauve;
 	font = "JetBrainsMono Nerd Font";
