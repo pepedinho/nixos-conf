@@ -7,6 +7,8 @@
 		./ghostty.nix
 		./btop.nix
 		./mako.nix
+		./waybar.nix
+		./wofi.nix
 	];
 
 	home.username = "pepe";

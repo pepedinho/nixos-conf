@@ -29,6 +29,10 @@
 	services.gvfs.enable = true;
 	services.udisks2.enable = true;
 
+	fonts.packages = with pkgs; [
+		nerd-fonts.jetbrains-mono
+	];
+
 	# desktop tools
 	environment.systemPackages = with pkgs; [
 		waybar
