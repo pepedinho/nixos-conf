@@ -3,6 +3,7 @@
 {
 	imports = [
 		./zsh.nix
+		./hyprland.nix
 	];
 
 	home.username = "pepe";

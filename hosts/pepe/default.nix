@@ -1,6 +1,6 @@
 { config, pkgs, ...}:
 let 
-	keyboardLayout = "fr";
+	inherit (import ../../modules/vars.nix) keyboardLayout;
 in
 {
 	imports = [
