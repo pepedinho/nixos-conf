@@ -1,10 +1,15 @@
 { pkgs, lib, ... }:
 
 let
-	inherit (lib) generators optional range;
+	inherit (lib) generators optional range removePrefix;
 	inherit (import ../../modules/vars.nix) keyboardLayout;
 
+	theme = import ../../modules/theme.nix;
+	inherit (theme) palette gaps radius borderSize opacity;
+
 	lua = generators.mkLuaInline;
+	
+	rgba = color: alpha: "rgba(${removePrefix "#" color}${alpha})";
 
 	bind = keys: action: opts: {
 		_args = [ keys (lua action) ] ++ optional (opts != { }) opts;
@@ -41,12 +46,12 @@ in
 
 			config = {
 				general = {
-					gaps_in = 5;
-					gaps_out = 12;
-					border_size = 2;
+					gaps_in = gaps.inner;
+					gaps_out = gaps.outer;
+					border_size = borderSize;
 					col = {
-						active_border = "rgba(c6a0f6ff)";
-						inactive_border = "rgba(494d64ff)";
+						active_border = rgba palette.mauve "ff";
+						inactive_border = rgba palette.surface1 "ff";
 					};
 					resize_on_border = false;
 					allow_tearing = false;
@@ -54,15 +59,15 @@ in
 				};
 
 				decoration = {
-					rounding = 10;
+					rounding = radius;
 					rounding_power = 2;
-					active_opacity = 1.0;
-					inactive_opacity = 1.0;
+					active_opacity = opacity.active;
+					inactive_opacity = opacity.inactive;
 					shadow = {
-						enable = true;
+						enabled = true;
 						range = 12;
 						render_power = 3;
-						color = "rgba(181926cc)";
+						color = rgba palette.crust "cc";
 					};
 					blur = {
 						enabled = true;
