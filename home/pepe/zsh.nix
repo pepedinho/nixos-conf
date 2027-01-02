@@ -48,5 +48,18 @@
 		options = ["--cmd cd"];
 	};
 
+	programs.direnv = {
+		enable = true;
+		enableZshIntegration = true;
+		nix-direnv.enable = true;
+		enableGitIntegration = true;
+		silent = true;
+		config = {
+			global = {
+				hide_env_diff = true;
+			};
+		};
+	};
+
 	xdg.configFile."starship.toml".source = ./config/starship.toml;
 }
